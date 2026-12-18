@@ -12,11 +12,15 @@ export class SpikeDO {
       return new Response(null, { status: 101, webSocket: client });
     }
     if (url.pathname === "/burn") {
-      const secs = Math.min(Number(url.searchParams.get("s") || 35), 320);
-      const t0 = Date.now();
+      const iters = Math.min(Number(url.searchParams.get("iters") || 1e8), 3e10);
       let x = 0;
-      while (Date.now() - t0 < secs * 1000) { for (let i = 0; i < 1e6; i++) x += Math.sqrt(i); }
-      return Response.json({ burned_s: (Date.now() - t0) / 1000, x });
+      for (let i = 0; i < iters; i++) x += Math.sqrt(i);
+      return Response.json({ iters, x });
+    }
+    if (url.pathname === "/sleep") {
+      const secs = Math.min(Number(url.searchParams.get("s") || 5), 320);
+      await new Promise((r) => setTimeout(r, secs * 1000));
+      return Response.json({ slept_s: secs });
     }
     if (url.pathname === "/sub") {
       const n = Math.min(Number(url.searchParams.get("n") || 60), 2000);
