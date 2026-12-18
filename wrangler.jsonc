@@ -2,8 +2,5 @@
   "name": "mc-gonyo-spike",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "limits": { "cpu_ms": 300000 },
-  "durable_objects": {
-    "bindings": [{ "name": "SPIKE", "class_name": "SpikeDO" }]
-  }
+  "limits": { "cpu_ms": 300000 }
 }
